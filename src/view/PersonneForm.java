@@ -4,26 +4,19 @@ import javax.swing.*;
 import java.awt.*;
 
 public class PersonneForm extends JFrame {
-
-    // Déclaration des composants
     private JTextField txtId, txtNom, txtPrenom, txtAge, txtAdresse, txtPhone, txtDateNaiss,
             txtCreatedAt, txtUpdatedAt;
     private JButton btnEnregistrer;
 
     public PersonneForm() {
-        // Configuration de la fenêtre
         setTitle("Formulaire Personne");
         setSize(400, 500);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
-
-        // Utilisation d'un JPanel avec GridBagLayout pour un alignement propre
         JPanel panel = new JPanel(new GridBagLayout());
         GridBagConstraints gbc = new GridBagConstraints();
-        gbc.insets = new java.awt.Insets(5, 5, 5, 5); // Marges entre les éléments
+        gbc.insets = new java.awt.Insets(5, 5, 5, 5);
         gbc.fill = GridBagConstraints.HORIZONTAL;
-
-        // Initialisation des champs
         txtId = new JTextField(15);
         txtNom = new JTextField(15);
         txtPrenom = new JTextField(15);
@@ -34,8 +27,6 @@ public class PersonneForm extends JFrame {
         txtCreatedAt = new JTextField(15);
         txtUpdatedAt = new JTextField(15);
         btnEnregistrer = new JButton("Enregistrer");
-
-        // Ajout des composants au panel
         ajouterLigne(panel, gbc, 0, "ID :", txtId);
         ajouterLigne(panel, gbc, 1, "Nom :", txtNom);
         ajouterLigne(panel, gbc, 2, "Prénom :", txtPrenom);
@@ -45,19 +36,13 @@ public class PersonneForm extends JFrame {
         ajouterLigne(panel, gbc, 6, "Date Naiss :", txtDateNaiss);
         ajouterLigne(panel, gbc, 7, "CreateDate:", txtCreatedAt);
         ajouterLigne(panel, gbc, 8, "UpdateDate :", txtUpdatedAt);
-
-        // Bouton Enregistrer (centré en bas)
         gbc.gridx = 1;
-        gbc.gridy = 9;
+        gbc.gridy = 10;
         gbc.gridwidth = 0;
         gbc.anchor = GridBagConstraints.CENTER;
         panel.add(btnEnregistrer, gbc);
-
-        // Ajout du panel à la fenêtre
-        add(panel);
+  add(panel);
     }
-
-    // Méthode utilitaire pour ajouter une étiquette et un champ sur une ligne
     private void ajouterLigne(JPanel p, GridBagConstraints c, int row, String label, JTextField
             textField) {
         c.gridwidth = 1;
@@ -69,9 +54,7 @@ public class PersonneForm extends JFrame {
         c.gridx = 1;
         p.add(textField, c);
     }
-
     public static void main(String[] args) {
-        // Lancement de l'interface
         SwingUtilities.invokeLater(() -> {
             new PersonneForm().setVisible(true);
         });
