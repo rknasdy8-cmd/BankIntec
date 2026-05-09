@@ -47,9 +47,9 @@ public class PersonneForm extends JFrame {
         ajouterLigne(panel, gbc, 8, "UpdateDate :", txtUpdatedAt);
 
         // Bouton Enregistrer (centré en bas)
-        gbc.gridx = 0;
+        gbc.gridx = 1;
         gbc.gridy = 9;
-        gbc.gridwidth = 1;
+        gbc.gridwidth = 0;
         gbc.anchor = GridBagConstraints.CENTER;
         panel.add(btnEnregistrer, gbc);
 
