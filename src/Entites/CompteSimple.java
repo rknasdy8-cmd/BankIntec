@@ -1,10 +1,12 @@
 package Entites;
 
-public final class CompteSimple extends Compte {
+import java.util.Date;
+
+public class CompteSimple extends Compte{
     private float decouvert;
 
-    public CompteSimple(float s, float decouvert) {
-        super(s);
+    public CompteSimple(int code, float solde, Date createdDate, Date updatedDate, float decouvert) {
+        super(code, solde, createdDate, updatedDate);
         this.decouvert = decouvert;
     }
 
@@ -12,18 +14,26 @@ public final class CompteSimple extends Compte {
         super();
     }
 
+    public CompteSimple(int code) {
+        super(code);
+    }
+
+    public CompteSimple(int code, float solde, Date createdDate, Date updatedDate) {
+        super(code, solde, createdDate, updatedDate);
+    }
+
+    @Override
+    public void verser(float mt) {
+        super.verser(mt);
+    }
+
     @Override
     public void retirer(float mt) {
-        if (solde + decouvert >= mt) {
-            solde -= mt;
-            actualiserUpdate();
-        } else {
-            System.out.println("Dépassement du découvert autorisé");
-        }
+        super.retirer(mt);
     }
 
     @Override
     public String toString() {
-        return "Compte Simple [" + super.toString() + ", Decouvert=" + decouvert + "]";
+        return super.toString();
     }
 }

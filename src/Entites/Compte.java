@@ -1,38 +1,43 @@
 package Entites;
 
-import java.time.LocalDate;
+import java.util.Date;
 
-public abstract class Compte {
+public class Compte {
     private int code;
     protected float solde;
-    private static int nbComptes;
-    private LocalDate dateCreation;
-    private LocalDate dateUpdate;
-    public Compte(float solde) {
-        ++nbComptes;
-        this.code = nbComptes;
-        this.solde = solde;
-        this.dateCreation = LocalDate.now();
-        this.dateUpdate = LocalDate.now();
-    }
+    private static int nbCompte;
+    private Date createdDate;
+    private Date updatedDate;
+
     public Compte() {
-        ++nbComptes;
-        this.code = nbComptes;
+        ++nbCompte;
+        this.code = nbCompte;
         this.solde = 0;
-        this.dateCreation = LocalDate.now();
-        this.dateUpdate = LocalDate.now();
     }
-    protected void actualiserUpdate() {
-        this.dateUpdate = LocalDate.now();
+
+    public Compte(int code) {
+        this.code = code;
     }
-        public void verser (float mt){
-            solde+=mt;
-            actualiserUpdate();
-        }
-    public void retirer(float mt){
-        if(mt<solde) solde-=mt;
+
+    public Compte(int code, float solde, Date createdDate, Date updatedDate) {
+        this.code = code;
+        this.solde = solde;
+        this.createdDate = createdDate;
+        this.updatedDate = updatedDate;
+    }//
+
+    public void verser(float mt) {
+        solde += mt;
     }
+
+    public void retirer(float mt) {
+        if (mt < solde) solde -= mt;
+    }
+
     public String toString() {
-        return ("Code=" + code + " Solde=" + solde + "Créé le=" + dateUpdate);
+        return ("Code=" + code + " Solde=" + solde);
     }
+
+
+
 }
